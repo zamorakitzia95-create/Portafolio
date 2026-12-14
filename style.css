@@ -1,0 +1,1452 @@
+/* ==============================
+   1. CONFIGURACIÓN GENERAL
+============================== */
+
+:root {
+    --fondo: #090817;
+    --fondo-menu: rgba(17, 12, 40, 0.92);
+    --tarjeta: #130f2b;
+    --campo: #0e0b20;
+    --morado: #9b5cff;
+    --lila: #c29aff;
+    --rosa: #ff5ebc;
+    --azul: #54d9ff;
+    --texto: #f7f3ff;
+    --texto-secundario: #c9c1df;
+    --borde: rgba(180, 130, 255, 0.22);
+    --error: #ff8a9b;
+    --degradado: linear-gradient(110deg, #9b5cff, #d64fc6);
+    --transicion: 0.3s ease;
+    color-scheme: dark;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at top left, rgba(114, 50, 190, 0.14), transparent 45%),
+        var(--fondo);
+    color: var(--texto);
+}
+
+/* ==============================
+   2. BARRA DE NAVEGACIÓN
+============================== */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 76px;
+    padding: 0 7%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    z-index: 1000;
+
+    background: rgba(9, 8, 23, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid var(--borde);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+/* ==============================
+   3. LOGO
+============================== */
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: var(--texto);
+    text-decoration: none;
+    letter-spacing: -1px;
+    transition: transform var(--transicion);
+}
+
+.logo span {
+    background: linear-gradient(110deg, var(--rosa), var(--morado), var(--azul));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.logo:hover {
+    transform: translateY(-2px);
+}
+
+/* ==============================
+   4. ENLACES DEL MENÚ
+============================== */
+
+.navmenu {
+    display: flex;
+    align-items: center;
+    gap: 2.3rem;
+    list-style: none;
+}
+
+.navmenu > li > a:not(.btn-registro):not(.btn-logout) {
+    position: relative;
+    display: inline-block;
+    padding: 0.5rem 0;
+
+    color: var(--texto-secundario);
+    text-decoration: none;
+    font-size: 1rem;
+    font-weight: 600;
+
+    transition: color var(--transicion), transform var(--transicion);
+}
+
+.navmenu > li > a:not(.btn-registro):not(.btn-logout)::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--azul));
+    border-radius: 10px;
+
+    transition: width var(--transicion);
+}
+
+.navmenu > li > a:not(.btn-registro):not(.btn-logout):hover {
+    color: var(--texto);
+    transform: translateY(-2px);
+}
+
+.navmenu > li > a:not(.btn-registro):not(.btn-logout):hover::after {
+    width: 100%;
+}
+
+/* ==============================
+   5. BOTÓN HAMBURGUESA
+============================== */
+
+.menu-toggle {
+    display: none;
+}
+
+.hamburgesa {
+    display: none;
+    position: relative;
+    align-items: center;
+    justify-content: center;
+
+    width: 46px;
+    height: 46px;
+
+    background: rgba(155, 92, 255, 0.09);
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+
+    cursor: pointer;
+    font-size: 0;
+
+    transition: background var(--transicion), border-color var(--transicion);
+}
+
+.hamburgesa::before,
+.hamburgesa::after {
+    content: "";
+    position: absolute;
+
+    width: 21px;
+    height: 2px;
+
+    background: var(--rosa);
+    border-radius: 5px;
+
+    transition: transform var(--transicion), background var(--transicion);
+}
+
+.hamburgesa::before { transform: translateY(-4px); }
+.hamburgesa::after  { transform: translateY(4px); }
+
+.hamburgesa:hover {
+    background: rgba(155, 92, 255, 0.2);
+    border-color: var(--morado);
+}
+
+.hamburgesa.active {
+    border-color: rgba(84, 217, 255, 0.4);
+    background: rgba(84, 217, 255, 0.08);
+}
+
+.hamburgesa.active::before {
+    transform: rotate(45deg);
+    background: var(--azul);
+}
+
+.hamburgesa.active::after {
+    transform: rotate(-45deg);
+    background: var(--azul);
+}
+
+/* ==============================
+   6. NAVBAR EN CELULARES
+============================== */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        height: 70px;
+        padding: 0 5%;
+    }
+
+    .logo {
+        font-size: 1.55rem;
+    }
+
+    .hamburgesa {
+        display: flex;
+    }
+
+    .navmenu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        gap: 1.4rem;
+        padding: 1.8rem 0 2rem;
+
+        background: var(--fondo-menu);
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+
+        border-bottom: 1px solid var(--borde);
+        box-shadow: 0 18px 35px rgba(0, 0, 0, 0.3);
+
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-12px);
+
+        transition:
+            opacity var(--transicion),
+            visibility var(--transicion),
+            transform var(--transicion);
+    }
+
+    .navmenu li {
+        width: 100%;
+        text-align: center;
+    }
+
+    .navmenu > li > a:not(.btn-registro):not(.btn-logout) {
+        font-size: 1.05rem;
+        padding: 0.35rem 1rem;
+    }
+
+    .navmenu.active {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+}
+
+/* ==============================
+   7. INICIO
+============================== */
+
+.inicio {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 100vh;
+    padding: 120px 8% 70px;
+
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(30px, 5vw, 75px);
+
+    overflow: hidden;
+}
+
+/* Luz decorativa de fondo */
+.inicio::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 350px;
+    height: 350px;
+    left: 3%;
+    top: 25%;
+
+    background: rgba(155, 92, 255, 0.15);
+    filter: blur(100px);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+/* ----- Imagen ----- */
+
+.inicio-imagen {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 350px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.inicio-imagen::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    width: 85%;
+    height: 85%;
+
+    border: 2px solid rgba(255, 94, 188, 0.65);
+    border-radius: 30px;
+
+    transform: rotate(-7deg);
+    background: rgba(155, 92, 255, 0.08);
+}
+
+.inicio-imagen img {
+    display: block;
+
+    width: 100%;
+    max-width: 430px;
+    height: clamp(320px, 36vw, 450px);
+
+    object-fit: cover;
+    object-position: center;
+
+    border: 2px solid rgba(155, 92, 255, 0.5);
+    border-radius: 26px;
+    background: #17122d;
+
+    box-shadow:
+        0 0 35px rgba(155, 92, 255, 0.18),
+        0 20px 50px rgba(0, 0, 0, 0.35);
+
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.inicio-imagen img:hover {
+    transform: translateY(-6px);
+    box-shadow:
+        0 0 40px rgba(255, 94, 188, 0.2),
+        0 25px 55px rgba(0, 0, 0, 0.4);
+}
+
+/* ----- Información personal ----- */
+
+.inicio-contenido {
+    width: 100%;
+    min-width: 0;
+    max-width: 650px;
+}
+
+.inicio-etiqueta {
+    display: inline-block;
+
+    margin-bottom: 22px;
+    padding: 8px 15px;
+
+    color: #e4d2ff;
+    background: rgba(155, 92, 255, 0.1);
+
+    border: 1px solid rgba(155, 92, 255, 0.35);
+    border-radius: 30px;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.inicio-contenido h1 {
+    margin-bottom: 22px;
+
+    color: var(--texto);
+    font-size: clamp(2.5rem, 4.5vw, 4.3rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+
+    overflow-wrap: anywhere;
+}
+
+.inicio-contenido h1 span {
+    background: linear-gradient(110deg, #ff75c8, #b18aff, #54d9ff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.Inicio-texto {
+    padding-left: 18px;
+    margin-bottom: 25px;
+
+    border-left: 3px solid var(--morado);
+
+    color: var(--texto-secundario);
+    font-size: 1.05rem;
+    line-height: 1.9;
+}
+
+/* ----- Botones (Inicio y formulario comparten estilo) ----- */
+
+.Inicioboton,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 28px;
+
+    color: #fff;
+    background: var(--degradado);
+
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 13px;
+
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+
+    box-shadow: 0 8px 25px rgba(155, 92, 255, 0.22);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.Inicioboton {
+    margin-bottom: 28px;
+}
+
+.Inicioboton:hover,
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(255, 94, 188, 0.25);
+}
+
+/* ----- Redes sociales de Inicio ----- */
+
+.Inicio-redes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.Inicio-redes a {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+
+    padding: 10px 14px;
+
+    color: #dcd3f2;
+    background: rgba(255, 255, 255, 0.035);
+
+    border: 1px solid rgba(180, 130, 255, 0.2);
+    border-radius: 12px;
+
+    font-size: 0.9rem;
+    text-decoration: none;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.Inicio-redes a i {
+    color: var(--lila);
+    font-size: 1.1rem;
+}
+
+.Inicio-redes a:hover {
+    color: #fff;
+    background: rgba(155, 92, 255, 0.13);
+    border-color: var(--morado);
+    transform: translateY(-3px);
+}
+
+/* ----- Inicio: tablets ----- */
+
+@media (max-width: 900px) {
+    .inicio {
+        padding-left: 5%;
+        padding-right: 5%;
+        gap: 30px;
+    }
+
+    .inicio-imagen {
+        min-height: 300px;
+    }
+
+    .inicio-imagen img {
+        height: 320px;
+    }
+
+    .inicio-contenido h1 {
+        font-size: clamp(2.2rem, 5vw, 3.3rem);
+    }
+
+    .Inicio-texto {
+        font-size: 0.98rem;
+    }
+
+    .Inicio-redes {
+        gap: 8px;
+    }
+
+    .Inicio-redes a {
+        padding: 9px 11px;
+    }
+}
+
+/* ----- Inicio: celulares ----- */
+
+@media (max-width: 650px) {
+    .inicio {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 38px;
+
+        min-height: auto;
+        padding: 110px 7% 55px;
+    }
+
+    .inicio-imagen {
+        min-height: 0;
+    }
+
+    .inicio-imagen img {
+        max-width: 340px;
+        height: 330px;
+    }
+
+    .inicio-contenido {
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .inicio-etiqueta {
+        font-size: 0.7rem;
+        letter-spacing: 2px;
+    }
+
+    .inicio-contenido h1 {
+        font-size: clamp(2.4rem, 9vw, 3.3rem);
+        letter-spacing: -1px;
+    }
+
+    .Inicio-texto {
+        text-align: left;
+        font-size: 1rem;
+    }
+
+    .Inicio-redes {
+        justify-content: center;
+    }
+}
+
+/* ----- Inicio: pantallas muy pequeñas ----- */
+
+@media (max-width: 380px) {
+    .inicio-imagen img {
+        height: 270px;
+    }
+
+    .Inicio-redes a {
+        font-size: 0.8rem;
+        padding: 9px 10px;
+    }
+}
+
+/* ==============================
+   8. TARJETAS
+============================== */
+
+.tarjetas {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 24px;
+    justify-content: center;
+    margin: 30px auto;
+    padding: 0 20px;
+    max-width: 1100px;
+}
+
+.tarjeta {
+    width: 240px;
+    padding: 28px 20px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.tarjeta:hover {
+    transform: translateY(-8px);
+    border-color: var(--morado);
+    box-shadow: 0 16px 32px rgba(155, 92, 255, 0.25);
+}
+
+.tarjeta img {
+    width: 120px;
+    height: 120px;
+    padding: 3px;
+
+    object-fit: cover;
+    background: #17122d;
+
+    border: 3px solid var(--morado);
+    border-radius: 20%;
+}
+
+.tarjeta h3 {
+    margin: 16px 0 6px;
+    color: var(--texto);
+    font-size: 20px;
+}
+
+.tarjeta p {
+    margin: 0;
+    color: var(--texto-secundario);
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.tarjeta a {
+    display: inline-block;
+    margin-top: 18px;
+    padding: 10px 24px;
+
+    color: #fff;
+    background: var(--degradado);
+    border-radius: 20px;
+
+    font-size: 14px;
+    text-decoration: none;
+
+    transition: filter var(--transicion);
+}
+
+.tarjeta a:hover {
+    filter: brightness(1.15);
+}
+
+@media (max-width: 900px) {
+    .tarjetas {
+        flex-wrap: wrap;
+    }
+}
+
+/* ==============================
+   9. SECCIONES: HABILIDADES Y CONTACTO
+============================== */
+
+.Habilidades,
+.contacto {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 5%;
+}
+
+.Habilidades h2,
+.contacto h2 {
+    margin-bottom: 2rem;
+
+    color: var(--texto);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+/* Barra degradada bajo el título */
+.Habilidades h2::after,
+.contacto h2::after {
+    content: "";
+    display: block;
+
+    width: 64px;
+    height: 4px;
+    margin-top: 0.6rem;
+
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--azul));
+    border-radius: 10px;
+}
+
+.card-box {
+    padding: 1.75rem;
+
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 24px;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.card-box h3 {
+    margin-bottom: 1.1rem;
+    color: var(--texto);
+    font-size: 1.15rem;
+}
+
+.card-box h3:not(:first-child) {
+    margin-top: 1.75rem;
+}
+
+/* ==============================
+   10. HABILIDADES
+============================== */
+
+.habilidades-grid,
+.contacto-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1.5rem;
+}
+
+.contacto-grid {
+    align-items: start;
+}
+
+.skill + .skill {
+    margin-top: 1.25rem;
+}
+
+.skill-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+
+    color: var(--texto);
+    font-weight: 600;
+}
+
+.skill-header span:last-child {
+    color: var(--texto-secundario);
+    font-variant-numeric: tabular-nums;
+}
+
+.barra {
+    height: 10px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+/* Se llena cuando el JS agrega la clase .visible a la sección */
+.relleno {
+    width: 0;
+    height: 100%;
+
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--azul));
+    border-radius: 999px;
+
+    transition: width 1.2s ease-out;
+}
+
+.Habilidades.visible .relleno {
+    width: var(--nivel);
+}
+
+.blandas {
+    list-style: none;
+}
+
+.blandas li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+
+    padding: 0.7rem 0;
+
+    color: var(--texto-secundario);
+    border-bottom: 1px solid var(--borde);
+}
+
+.blandas li:last-child {
+    border-bottom: 0;
+}
+
+.blandas li::before {
+    content: "";
+    flex: none;
+
+    width: 8px;
+    height: 8px;
+
+    background: linear-gradient(135deg, var(--rosa), var(--morado));
+    border-radius: 50%;
+}
+
+/* ==============================
+   11. CONTACTO
+============================== */
+
+.datos {
+    display: grid;
+    gap: 1rem;
+    list-style: none;
+}
+
+.datos li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.8rem;
+
+    color: var(--texto-secundario);
+}
+
+.datos a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    transition: color var(--transicion);
+}
+
+.datos a:hover {
+    color: var(--texto);
+}
+
+.datos svg,
+.redes svg {
+    flex: none;
+
+    width: 22px;
+    height: 22px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.datos svg {
+    margin-top: 2px;
+    color: var(--lila);
+}
+
+/* Redes sociales en círculos */
+
+.redes {
+    display: flex;
+    gap: 0.8rem;
+}
+
+.redes a {
+    display: grid;
+    place-items: center;
+
+    width: 46px;
+    height: 46px;
+
+    color: var(--lila);
+    background: rgba(155, 92, 255, 0.08);
+
+    border: 1px solid var(--borde);
+    border-radius: 50%;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease,
+        border-color 0.3s ease,
+        transform 0.3s ease;
+}
+
+.redes a:hover {
+    color: #fff;
+    background: rgba(155, 92, 255, 0.2);
+    border-color: var(--morado);
+    transform: translateY(-3px);
+}
+
+/* ----- Formulario ----- */
+
+.form label {
+    display: block;
+    margin: 1rem 0 0.3rem;
+
+    color: var(--texto);
+    font-size: 0.92rem;
+    font-weight: 600;
+}
+
+.form h3 + label {
+    margin-top: 0;
+}
+
+.form input,
+.form textarea {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+
+    color: var(--texto);
+    background: var(--campo);
+
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+
+    font: inherit;
+    transition: border-color var(--transicion), box-shadow var(--transicion);
+}
+
+.form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form input:focus,
+.form textarea:focus {
+    outline: none;
+    border-color: var(--morado);
+    box-shadow: 0 0 0 3px rgba(155, 92, 255, 0.25);
+}
+
+.form .invalido {
+    border-color: var(--error);
+}
+
+/* Campo trampa anti-spam */
+.oculto {
+    position: absolute;
+    left: -9999px;
+    width: 0;
+    height: 0;
+    opacity: 0;
+}
+
+.btn {
+    width: 100%;
+    margin-top: 1.4rem;
+    padding: 0.9rem 1rem;
+}
+
+.btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.estado {
+    min-height: 1.5em;
+    margin-top: 0.9rem;
+    font-weight: 600;
+}
+
+.estado.ok    { color: var(--azul); }
+.estado.error { color: var(--error); }
+
+/* ==============================
+   12. FOOTER
+============================== */
+
+.footer {
+    padding: 3.5rem 5% 1.5rem;
+
+    background: #060512;
+    border-top: 1px solid var(--borde);
+    color: var(--texto-secundario);
+}
+
+.footer-grid {
+    max-width: 1100px;
+    margin: 0 auto;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.2rem;
+}
+
+.footer h4 {
+    margin-bottom: 0.9rem;
+    color: var(--texto);
+    font-size: 1.05rem;
+}
+
+.footer ul {
+    display: grid;
+    gap: 0.45rem;
+    list-style: none;
+}
+
+.footer a {
+    color: var(--texto-secundario);
+    text-decoration: none;
+    transition: color var(--transicion);
+}
+
+.footer a:hover {
+    color: var(--texto);
+}
+
+.footer .redes {
+    margin-top: 1rem;
+}
+
+.mapa {
+    width: 100%;
+    height: 170px;
+
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+
+    filter: invert(0.9) hue-rotate(180deg) saturate(0.7);
+}
+
+.copy {
+    max-width: 1100px;
+    margin: 2.5rem auto 0;
+    padding-top: 1.2rem;
+
+    border-top: 1px solid var(--borde);
+
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+/* ==============================
+   13. RESPONSIVE FINAL
+============================== */
+
+@media (max-width: 600px) {
+    .Habilidades,
+    .contacto {
+        padding: 4rem 6%;
+    }
+
+    .card-box {
+        padding: 1.25rem;
+    }
+}
+
+/* ==============================
+   14. ACCESIBILIDAD
+============================== */
+
+a:focus-visible,
+button:focus-visible,
+.logo:focus-visible,
+.hamburgesa:focus-visible {
+    outline: 2px solid var(--azul);
+    outline-offset: 5px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
+}
+
+.SobreMi-inicio {
+    width: 1000px;
+    padding: 20px 20px;
+    background: none;
+    border: 1px solid;
+    border-radius: 24px;
+
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+/* ==============================
+   15. AGREGADO: MENÚ DE SESIÓN
+============================== */
+
+.navbar .navmenu li.auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.navmenu li.auth[hidden] {
+    display: none;
+}
+
+#saludo {
+    color: var(--lila);
+    font-weight: 700;
+}
+
+.navbar .navmenu li.auth a.btn-registro,
+.navbar .navmenu li.auth a.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform var(--transicion), background var(--transicion), box-shadow var(--transicion);
+}
+
+.navbar .navmenu li.auth a.btn-registro {
+    color: #fff;
+    background: var(--degradado);
+    box-shadow: 0 6px 18px rgba(155, 92, 255, 0.22);
+}
+
+.navbar .navmenu li.auth a.btn-registro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 94, 188, 0.25);
+}
+
+.navbar .navmenu li.auth a.btn-logout {
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--borde);
+}
+
+.navbar .navmenu li.auth a.btn-logout:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .navbar .navmenu li.auth {
+        flex-wrap: wrap;
+        justify-content: center;
+        white-space: normal;
+    }
+}
+
+/* ==============================
+   16. AGREGADO: INICIO (profesión y frase)
+============================== */
+
+.profesion {
+    margin-bottom: 12px;
+    color: var(--lila);
+    font-size: 1.2rem;
+    font-weight: 600;
+}
+
+.frase {
+    margin-bottom: 20px;
+    color: var(--azul);
+    font-style: italic;
+}
+
+/* ==============================
+   17. AGREGADO: SECCIONES SOBRE MÍ Y ACTIVIDADES
+============================== */
+
+.SobreMi,
+.Actividades {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 5rem 5%;
+}
+
+.SobreMi h2,
+.Actividades h2 {
+    margin-bottom: 2rem;
+    color: var(--texto);
+    font-size: clamp(1.7rem, 3vw, 2.3rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.SobreMi h2::after,
+.Actividades h2::after {
+    content: "";
+    display: block;
+    width: 64px;
+    height: 4px;
+    margin-top: 0.6rem;
+    background: linear-gradient(90deg, var(--rosa), var(--morado), var(--azul));
+    border-radius: 10px;
+}
+
+.SobreMi-inicio {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+}
+
+.SobreMi-inicio h2::after {
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.SobreMi-inicio > p {
+    max-width: 800px;
+    margin: 0 auto 1.5rem;
+    color: var(--texto-secundario);
+    line-height: 1.9;
+}
+
+.sobre-foto {
+    display: block;
+    width: 170px;
+    height: 170px;
+    margin: 0 auto 1.5rem;
+    object-fit: cover;
+    border: 3px solid var(--morado);
+    border-radius: 50%;
+    background: #17122d;
+    box-shadow: 0 0 30px rgba(155, 92, 255, 0.25);
+}
+
+.sobre-cols {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+    text-align: left;
+}
+
+.datos-lista {
+    display: grid;
+    gap: 0.9rem;
+    list-style: none;
+    color: var(--texto-secundario);
+}
+
+.datos-lista strong {
+    color: var(--texto);
+}
+
+.datos-lista i {
+    width: 22px;
+    color: var(--lila);
+    text-align: center;
+}
+
+/* ==============================
+   18. AGREGADO: TARJETAS (6 caben mejor en cuadrícula)
+============================== */
+
+.tarjetas {
+    flex-wrap: wrap;
+}
+
+.tarjetas br {
+    display: none;
+}
+
+.tarjeta img[src=""] {
+    display: none;
+}
+
+/* ----- Botón Descargar con candado ----- */
+
+.tarjeta a.btn-descargar i {
+    margin-right: 6px;
+}
+
+.tarjeta a.btn-descargar.deshabilitado,
+.tarjeta a.btn-descargar[aria-disabled="true"] {
+    color: #9a93b3;
+    background: #2b2742;
+    cursor: not-allowed;
+    filter: none;
+}
+
+.tarjeta a.btn-descargar.deshabilitado:hover,
+.tarjeta a.btn-descargar[aria-disabled="true"]:hover {
+    filter: none;
+}
+
+.aviso-sesion {
+    margin-top: 1.5rem;
+    color: var(--texto-secundario);
+    text-align: center;
+}
+
+.aviso-sesion i {
+    margin-right: 6px;
+    color: var(--lila);
+}
+
+.aviso-sesion.oculto {
+    display: none;
+}
+
+/* ==============================
+   19. AGREGADO: HABILIDADES (iconos y barras animadas)
+============================== */
+
+.Habilidades:not(.visible) .relleno {
+    width: 0 !important;
+}
+
+.Habilidades .card-box {
+    margin-bottom: 1.5rem;
+}
+
+.blandas li::before {
+    display: none;
+}
+
+.blandas li i {
+    width: 24px;
+    color: var(--lila);
+    text-align: center;
+}
+
+/* ==============================
+   20. AGREGADO: FOOTER (correo)
+============================== */
+
+.footer p a i {
+    margin-right: 6px;
+    color: var(--lila);
+}
+
+/* ----- Botones de Inicio (+ Info / CV) ----- */
+.inicio-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 28px;
+}
+
+.inicio-botones .Inicioboton {
+    margin-bottom: 0;
+}
+
+.Inicioboton.outline {
+    background: transparent;
+    border: 1px solid var(--morado);
+    box-shadow: none;
+}
+
+.Inicioboton.outline:hover {
+    background: rgba(155, 92, 255, 0.13);
+}
+
+@media (max-width: 650px) {
+    .inicio-botones {
+        justify-content: center;
+    }
+}
+
+/* ----- Páginas de login y registro ----- */
+.auth-page {
+    min-height: 100vh;
+    padding: 110px 5% 60px;
+    display: grid;
+    place-items: center;
+}
+
+.auth-page .card-box {
+    width: 100%;
+    max-width: 440px;
+}
+
+.enlace-alt {
+    margin-top: 1rem;
+    text-align: center;
+    color: var(--texto-secundario);
+}
+
+.form h3 + .enlace-alt {
+    margin: -0.4rem 0 1rem;
+    text-align: left;
+}
+
+.enlace-alt a {
+    color: var(--lila);
+    text-decoration: none;
+}
+
+.enlace-alt a:hover {
+    color: var(--texto);
+}
+.navbar .navmenu li.auth {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    white-space: nowrap;
+}
+
+.navbar .navmenu li.auth a.btn-registro,
+.navbar .navmenu li.auth a.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 8px 14px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform var(--transicion), background var(--transicion), box-shadow var(--transicion);
+}
+
+.navbar .navmenu li.auth a.btn-registro {
+    color: #fff;
+    background: var(--degradado);
+    box-shadow: 0 6px 18px rgba(155, 92, 255, 0.22);
+}
+
+.navbar .navmenu li.auth a.btn-registro:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(255, 94, 188, 0.25);
+}
+
+.navbar .navmenu li.auth a.btn-logout {
+    color: var(--texto);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--borde);
+}
+
+.navbar .navmenu li.auth a.btn-logout:hover {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-2px);
+}
+/* ===== Botones Ver / Descargar en las tarjetas de proyectos ===== */
+.tarjeta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin-top: 12px;
+}

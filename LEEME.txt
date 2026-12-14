@@ -1,0 +1,9 @@
+INSTALACIÓN (Laragon)
+1. Copia la carpeta SistemaRoles dentro de C:\laragon\www\
+2. Abre HeidiSQL/phpMyAdmin y ejecuta database.sql (crea la base "roles" con sus tablas).
+3. Entra a http://localhost/SistemaRoles/usuarios.php y regístrate.
+4. Para ser administrador, ejecuta en MySQL:
+   UPDATE usuarios SET id_rol = 1 WHERE usuario = 'tu_usuario';
+5. Abre http://localhost/SistemaRoles/portafolio.php
+
+CORREO: edita config.php y pon una contraseña de aplicación NUEVA de Google.
